@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield | Threat Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CYBERSHIELD</div>
+
+        <div class="nav-label">
+    <a href="/">URL ANALYSIS</a>
+    |
+    <a href="/network-analysis">NETWORK ANALYSIS</a>
+    |
+    <a href="/history">SCAN HISTORY</a>
+</div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="tagline">CYBERSECURITY ANALYSIS SYSTEM</p>
+
+            <h1>Stay Ahead of <span>Cyber Threats.</span></h1>
+
+            <p class="description">
+                Analyse URLs, identify suspicious patterns
+                and investigate potential cyber threats.
+            </p>
+        </section>
+
+        <section class="analyser">
+
+            <h2>URL Threat Analyzer</h2>
+
+            <p>Enter a URL to begin security analysis.</p>
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="https://example.com"
+                    required
+                >
+
+                <button type="submit">Analyse URL →</button>
+
+            </form>
+
+        </section>
+
+        {% if analysis %}
+
+        <section class="results">
+
+            {% if analysis.valid %}
+
+                <h2>Analysis Report</h2>
+
+                <div class="result-grid">
+
+                    <div class="result-card">
+                        <p>HOSTNAME</p>
+                        <h3>{{ analysis.hostname }}</h3>
+                    </div>
+
+                    <div class="result-card">
+                        <p>RISK SCORE</p>
+
+                        <h3>{{ analysis.score }}</h3>
+
+                        <div class="risk-progress">
+    <div class="risk-progress-fill severity-{{ analysis.severity|lower }}"
+         data-score="{{ analysis.score }}">
+    </div>
+</div>
+
+                        <small>Risk indicator</small>
+                    </div>
+
+                    <div class="result-card">
+                        <p>SEVERITY</p>
+                       <h3 class="severity-{{ analysis.severity|lower }}">
+                            {{ analysis.severity }}
+                       </h3>
+                    </div>
+
+                </div>
+
+                <!-- Scan Summary -->
+                <div class="dashboard-section">
+                    <h3>Scan Summary</h3>
+                    <p>{{ analysis.summary }}</p>
+                </div>
+
+                <!-- Detected Indicators -->
+                <div class="dashboard-section">
+                    <h3>Detected Indicators</h3>
+
+                    {% if analysis.warnings %}
+
+                        {% for warning in analysis.warnings %}
+                            <div class="warning">
+                                ⚠ {{ warning }}
+                            </div>
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="safe">
+                            No suspicious indicators detected.
+                        </div>
+
+                    {% endif %}
+                </div>
+
+                <!-- Risk Explanation -->
+                <div class="dashboard-section">
+                    <h3>Risk Explanation</h3>
+
+                    {% if analysis.explanations %}
+
+                        {% for explanation in analysis.explanations %}
+                            <div class="analysis-note">
+                                {{ explanation }}
+                            </div>
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p>No specific risk indicators were identified.</p>
+
+                    {% endif %}
+                </div>
+
+                <!-- Recommendation -->
+                <div class="dashboard-section">
+                    <h3>Security Recommendation</h3>
+
+                    <div class="analysis-note">
+                        {{ analysis.recommendation }}
+                    </div>
+                </div>
+
+                <p class="analysis-note">
+                    Note: This tool uses rule-based analysis.
+                    A risk score is an indicator for further investigation,
+                    not proof that a URL is malicious or safe.
+                </p>
+
+            {% else %}
+
+                <div class="warning">
+                    {{ analysis.message }}
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        CYBERSHIELD © 2026 | Cyber Threat Detection & Investigation
+    </footer>
+    <script>
+document.querySelectorAll(".risk-progress-fill").forEach(bar => {
+    const score = Number(bar.dataset.score);
+    const percentage = Math.min(Math.max(score * 10, 0), 100);
+    bar.style.width = percentage + "%";
+});
+</script>
+
+</body>
+</html>

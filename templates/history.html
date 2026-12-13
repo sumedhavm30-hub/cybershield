@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | Scan History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">CYBERSHIELD</div>
+
+    <div class="nav-label">
+        <a href="/dashboard">DASHBOARD</a> |
+        <a href="/">URL ANALYSIS</a> |
+        <a href="/network-analysis">NETWORK ANALYSIS</a> |
+        <a href="/history">SCAN HISTORY</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <p class="tagline">CYBERSECURITY ANALYSIS SYSTEM</p>
+        <h1>SCAN <span>HISTORY</span></h1>
+        <p class="description">Review and filter previously analysed URLs.</p>
+    </section>
+
+    <section class="analyser">
+
+        <h2>Search Scan History</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by URL or hostname..."
+        >
+
+        <select id="severityFilter">
+            <option value="all">All Severity Levels</option>
+            <option value="low">Low Risk</option>
+            <option value="medium">Medium Risk</option>
+            <option value="high">High Risk</option>
+        </select>
+
+    </section>
+
+    <div class="history-table">
+
+        <table id="historyTable">
+
+            <thead>
+                <tr>
+                    <th>URL</th>
+                    <th>HOSTNAME</th>
+                    <th>RISK SCORE</th>
+                    <th>SEVERITY</th>
+                    <th>DATE</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for scan in scans %}
+
+                <tr class="history-row"
+                    data-severity="{{ scan['severity']|lower }}">
+
+                    <td>{{ scan['url'] }}</td>
+                    <td>{{ scan['hostname'] }}</td>
+                    <td>{{ scan['score'] }}</td>
+
+                    <td>
+                        <span class="severity-badge {{ scan['severity']|lower }}">
+                            {{ scan['severity'] }}
+                        </span>
+                    </td>
+
+                    <td>{{ scan['analysed_at'] }}</td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5">No scan history available.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <p id="noResults" style="display:none; padding:15px;">
+            No matching scan records found.
+        </p>
+
+    </div>
+
+</main>
+
+<footer>
+    CYBERSHIELD © 2026 | Cyber Threat Detection & Investigation
+</footer>
+
+<script>
+
+const searchInput = document.getElementById("searchInput");
+const severityFilter = document.getElementById("severityFilter");
+const rows = document.querySelectorAll(".history-row");
+const noResults = document.getElementById("noResults");
+
+function filterHistory() {
+
+    const searchText = searchInput.value.toLowerCase();
+    const selectedSeverity = severityFilter.value;
+
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+
+        const rowText = row.innerText.toLowerCase();
+        const rowSeverity = row.dataset.severity;
+
+        const matchesSearch = rowText.includes(searchText);
+
+        const matchesSeverity =
+            selectedSeverity === "all" ||
+            rowSeverity === selectedSeverity;
+
+        if (matchesSearch && matchesSeverity) {
+            row.style.display = "";
+            visibleCount++;
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+
+    noResults.style.display =
+        visibleCount === 0 && rows.length > 0 ? "block" : "none";
+
+}
+
+searchInput.addEventListener("input", filterHistory);
+severityFilter.addEventListener("change", filterHistory);
+
+</script>
+
+</body>
+</html>

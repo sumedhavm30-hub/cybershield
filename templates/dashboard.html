@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">CYBERSHIELD</div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}" class="active">Dashboard</a>
+        <a href="{{ url_for('home') }}">URL Analysis</a>
+        <a href="{{ url_for('network_analysis') }}">Network Analysis</a>
+        <a href="{{ url_for('history') }}">Scan History</a>
+    </div>
+</nav>
+
+<main class="dashboard-container">
+
+    <section class="dashboard-hero">
+        <div>
+            <h1>Security Dashboard</h1>
+            <p>Monitor URL activity and network security findings.</p>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total URL Scans</h3>
+            <p class="stat-number">{{ total_scans }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>High Risk</h3>
+            <p class="stat-number">{{ high_risk }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Medium Risk</h3>
+            <p class="stat-number">{{ medium_risk }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Low Risk</h3>
+            <p class="stat-number">{{ low_risk }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Network Logs</h3>
+            <p class="stat-number">{{ total_logs }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Denied Connections</h3>
+            <p class="stat-number">{{ denied_connections }}</p>
+        </div>
+
+    </section>
+
+    <!-- URL SEVERITY CHART -->
+    <section class="dashboard-section">
+        <h2>URL Threat Overview</h2>
+        <p class="section-description">
+            Distribution of URL scans based on their risk severity.
+        </p>
+
+        <div class="chart-container">
+            <canvas
+                id="severityChart"
+                data-low="{{ low_risk }}"
+                data-medium="{{ medium_risk }}"
+                data-high="{{ high_risk }}">
+            </canvas>
+        </div>
+    </section>
+
+    <!-- RECENT SCAN ACTIVITY -->
+    <section class="dashboard-section">
+        <h2>Recent Scan Activity</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>URL</th>
+                        <th>Hostname</th>
+                        <th>Score</th>
+                        <th>Severity</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for scan in recent_scans %}
+                    <tr>
+                        <td>{{ scan["url"] }}</td>
+                        <td>{{ scan["hostname"] }}</td>
+                        <td>{{ scan["score"] }}</td>
+                        <td>
+                            <span class="severity-badge {{ scan['severity']|lower }}">
+                                {{ scan["severity"] }}
+                            </span>
+                        </td>
+                        <td>{{ scan["analysed_at"] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No scans available yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- NETWORK THREAT FINDINGS -->
+    <section class="dashboard-section">
+        <h2>Network Threat Findings</h2>
+
+        <div class="network-summary">
+            <p>
+                Network Severity:
+                <span class="severity-badge {{ network_severity|lower }}">
+                    {{ network_severity }}
+                </span>
+            </p>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Finding</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for finding in network_findings %}
+                    <tr>
+                        <td>{{ finding }}</td>
+                        <td>
+                            <span class="severity-badge medium">
+                                Review
+                            </span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="2">No unusual network patterns detected by the current rules.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- AVAILABLE MODULES -->
+    <section class="dashboard-section">
+        <h2>Available Modules</h2>
+
+        <div class="modules-grid">
+
+            <div class="module-card">
+                <h3>URL Threat Analysis</h3>
+                <p>Check URLs for suspicious indicators.</p>
+                <a href="{{ url_for('home') }}">Open Module</a>
+            </div>
+
+            <div class="module-card">
+                <h3>Network Log Analysis</h3>
+                <p>Review network logs for repeated denied connections.</p>
+                <a href="{{ url_for('network_analysis') }}">Open Module</a>
+            </div>
+
+            <div class="module-card">
+                <h3>Scan History</h3>
+                <p>View previously analysed URLs.</p>
+                <a href="{{ url_for('history') }}">Open Module</a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>CyberShield | Cyber Threat Detection & Investigation Platform</p>
+</footer>
+
+<!-- CHART.JS -->
+<script>
+    const chartCanvas = document.getElementById('severityChart');
+
+    if (chartCanvas) {
+        const lowRisk = Number(chartCanvas.dataset.low);
+        const mediumRisk = Number(chartCanvas.dataset.medium);
+        const highRisk = Number(chartCanvas.dataset.high);
+
+        new Chart(chartCanvas, {
+            type: 'doughnut',
+
+            data: {
+                labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+
+                datasets: [{
+                    data: [lowRisk, mediumRisk, highRisk],
+                    backgroundColor: [
+                        '#34d399',
+                        '#fbbf24',
+                        '#f87171'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+
+                        labels: {
+                            color: '#cbd5e1',
+                            padding: 20
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

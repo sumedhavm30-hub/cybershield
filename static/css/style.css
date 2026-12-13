@@ -1,0 +1,748 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080e1b;
+    --surface: #111c30;
+    --surface-light: #17263d;
+    --border: #263750;
+    --cyan: #38bdf8;
+    --blue: #0284c7;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --green: #34d399;
+    --yellow: #fbbf24;
+    --red: #f87171;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--cyan);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+/* =========================================
+   2. NAVIGATION
+========================================= */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 20px 7%;
+    background: #0b1425;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--cyan);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--cyan);
+}
+
+/* =========================================
+   3. GENERAL PAGE CONTAINER
+========================================= */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 60px auto;
+}
+
+.container h1 {
+    color: var(--cyan);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.container > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   4. HERO SECTION
+========================================= */
+
+.hero {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.tagline {
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* =========================================
+   5. URL ANALYSER
+========================================= */
+
+.analyser {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.analyser h2 {
+    margin-bottom: 12px;
+}
+
+.analyser p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+form {
+    display: flex;
+    gap: 12px;
+}
+
+input {
+    flex: 1;
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid #334155;
+    border-radius: 7px;
+    color: white;
+    min-width: 0;
+}
+
+button {
+    background: var(--blue);
+    color: white;
+    padding: 16px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+/* =========================================
+   6. ANALYSIS RESULTS
+========================================= */
+
+.results {
+    margin-top: 35px;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.results h2 {
+    margin-bottom: 25px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.result-card {
+    padding: 20px;
+    background: var(--bg);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.result-card p {
+    color: #64748b;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.warning,
+.safe {
+    padding: 18px;
+    margin-top: 12px;
+    border-radius: 8px;
+}
+
+.warning {
+    background: #3b1d25;
+    border: 1px solid #7f1d1d;
+    color: #fca5a5;
+}
+
+.safe {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+/* =========================================
+   7. DASHBOARD LAYOUT
+========================================= */
+
+.dashboard-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px auto 70px;
+}
+
+.dashboard-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.dashboard-hero h1 {
+    font-size: 30px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.dashboard-hero p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   8. DASHBOARD STATISTICS
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--cyan);
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.stat-number {
+    font-size: 34px;
+    font-weight: bold;
+    color: var(--cyan);
+    margin-top: 12px;
+}
+
+/* =========================================
+   9. DASHBOARD SECTIONS
+========================================= */
+
+.dashboard-section {
+    margin-top: 30px;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.dashboard-section h2 {
+    font-size: 19px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   10. CHART
+========================================= */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    height: 300px;
+    margin: 25px auto 5px;
+    padding: 20px;
+}
+
+/* =========================================
+   11. TABLES
+========================================= */
+
+.table-container,
+.history-table {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.table-container table,
+.history-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.table-container th,
+.history-table th {
+    background: var(--surface-light);
+    color: var(--cyan);
+    padding: 16px;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.table-container td,
+.history-table td {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    color: #cbd5e1;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.table-container tr:hover,
+.history-table tr:hover {
+    background: var(--surface-light);
+}
+
+.table-container td a,
+.history-table td a {
+    color: var(--cyan);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   12. SEVERITY BADGES
+========================================= */
+
+.severity-badge {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.severity-badge.low {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+.severity-badge.medium {
+    background: #713f12;
+    color: #fcd34d;
+}
+
+.severity-badge.high {
+    background: #7f1d1d;
+    color: #fca5a5;
+}
+
+/* =========================================
+   13. NETWORK ANALYSIS
+========================================= */
+
+.network-summary,
+.network-severity {
+    margin-top: 20px;
+    padding: 22px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.network-summary p,
+.network-severity p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.network-findings {
+    margin-top: 35px;
+}
+
+.network-findings h2 {
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+.analysis-note {
+    margin-top: 35px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.analysis-note h3 {
+    color: var(--cyan);
+    margin-bottom: 15px;
+}
+
+.analysis-note p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   14. AVAILABLE MODULES
+========================================= */
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.module-card {
+    padding: 22px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.module-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+}
+
+.module-card h3 {
+    color: var(--cyan);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.module-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.module-card a {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* =========================================
+   15. OLDER DASHBOARD ELEMENTS
+========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.dashboard-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.dashboard-card h2 {
+    color: var(--cyan);
+    font-size: 38px;
+    margin: 20px 0;
+}
+
+.dashboard-card a {
+    color: var(--cyan);
+    font-size: 13px;
+}
+
+.dashboard-card span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.module-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.module-item h3 {
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+.module-item p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* =========================================
+   16. RECENT ACTIVITY
+========================================= */
+
+.recent-activity {
+    margin-top: 45px;
+}
+
+.recent-activity h2 {
+    color: var(--cyan);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.recent-activity > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.recent-activity > a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--cyan);
+    font-size: 13px;
+}
+
+/* =========================================
+   17. FOOTER
+========================================= */
+
+footer,
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+}
+
+/* =========================================
+   18. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .dashboard-container,
+    .container {
+        width: 92%;
+        margin-top: 35px;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 25px;
+    }
+
+    .stats-grid,
+    .modules-grid,
+    .dashboard-grid,
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-section {
+        padding: 18px;
+    }
+
+    .chart-container {
+        height: 260px;
+        padding: 10px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    .analyser {
+        padding: 22px;
+    }
+}
+
+/* Colour-coded URL risk severity */
+
+.result-card:nth-child(3) h3 {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+/* Low risk */
+.result-card:nth-child(3) h3:has(+ p) {
+    color: #22c55e;
+}
+
+/* Severity colours */
+.result-card:nth-child(3) h3 {
+    color: #22c55e;
+}
+
+/* Severity colour indicators */
+
+.severity-low {
+    color: #22c55e;
+}
+
+.severity-medium {
+    color: #f59e0b;
+}
+
+.severity-high {
+    color: #ef4444;
+}
+/* URL severity colours */
+
+.result-card .severity-low {
+    color: #22c55e !important;
+}
+
+.result-card .severity-medium {
+    color: #f59e0b !important;
+}
+
+.result-card .severity-high {
+    color: #ef4444 !important;
+}
+
+/* Risk score progress bar */
+
+.risk-progress {
+    width: 100%;
+    height: 9px;
+    background: #1e293b;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 14px 0 8px;
+}
+
+.risk-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.risk-progress-fill.severity-low {
+    background: #22c55e;
+}
+
+.risk-progress-fill.severity-medium {
+    background: #f59e0b;
+}
+
+.risk-progress-fill.severity-high {
+    background: #ef4444;
+}
+
+.result-card small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+

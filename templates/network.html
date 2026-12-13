@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield | Network Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+
+    <div class="logo">CYBERSHIELD</div>
+
+    <div class="nav-label">
+        <a href="/dashboard">DASHBOARD</a> |
+        <a href="/">URL ANALYSIS</a> |
+        <a href="/network-analysis">NETWORK ANALYSIS</a> |
+        <a href="/history">SCAN HISTORY</a>
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <!-- PAGE HEADER -->
+    <section class="hero">
+
+        <p class="tagline">NETWORK SECURITY MODULE</p>
+
+        <h1>Network <span>Analysis Report</span></h1>
+
+        <p class="description">
+            Analyse network logs and identify unusual connection patterns.
+        </p>
+
+    </section>
+
+<!-- CSV FILE UPLOAD -->
+<section class="results">
+
+    <h2>Upload Network Logs</h2>
+
+    <p class="description">
+        Upload a CSV file to analyse your own network connection logs.
+    </p>
+
+    {% if error %}
+        <div class="warning">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST"
+          action="/network-analysis"
+          enctype="multipart/form-data">
+
+        <div class="result-card">
+
+            <label for="network_file">
+                Select Network Log CSV
+            </label>
+
+            <br><br>
+
+            <input
+                type="file"
+                id="network_file"
+                name="network_file"
+                accept=".csv"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Analyse Network Logs
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+
+    <!-- ANALYSIS SUMMARY -->
+    {% if analysis %}
+    <section class="results">
+
+        <h2>Analysis Summary</h2>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <p>TOTAL CONNECTIONS</p>
+                <h3>{{ analysis.total_logs }}</h3>
+            </div>
+
+            <div class="result-card">
+                <p>ALLOWED CONNECTIONS</p>
+                <h3>{{ analysis.allowed_connections }}</h3>
+            </div>
+
+            <div class="result-card">
+                <p>DENIED CONNECTIONS</p>
+                <h3>{{ analysis.denied_connections }}</h3>
+            </div>
+
+            <div class="result-card">
+                <p>RISK SCORE</p>
+                <h3>{{ analysis.score }}</h3>
+            </div>
+
+        </div>
+
+
+        <!-- NETWORK TRAFFIC CHART -->
+        <div class="result-card network-chart-card">
+
+            <h2>Network Traffic Distribution</h2>
+
+            <p class="section-description">
+                Comparison of allowed and denied connections.
+            </p>
+
+            <div style="max-width: 320px; margin: 20px auto;">
+
+                <canvas
+                    id="networkChart"
+                    data-allowed="{{ analysis.allowed_connections }}"
+                    data-denied="{{ analysis.denied_connections }}">
+                </canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEVERITY -->
+        <div class="network-severity">
+
+            <p>OVERALL NETWORK SEVERITY</p>
+
+            <span class="severity-badge {{ analysis.severity|lower }}">
+                {{ analysis.severity }}
+            </span>
+
+        </div>
+
+
+        <!-- SUSPICIOUS IP ACTIVITY -->
+        <div class="network-findings">
+
+            <h2>Suspicious IP Activity</h2>
+
+            <p class="section-description">
+                Potentially unusual patterns identified in the supplied logs.
+            </p>
+
+            {% if analysis.warnings %}
+
+                {% for warning in analysis.warnings %}
+
+                    <div class="warning">
+                        <span>⚠</span>
+                        {{ warning }}
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="safe">
+                    No repeated denied-connection patterns detected.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- RISK EXPLANATIONS -->
+        <div class="network-findings">
+
+            <h2>Risk Explanations</h2>
+
+            {% if analysis.explanations %}
+
+                {% for explanation in analysis.explanations %}
+
+                    <div class="warning">
+                        {{ explanation }}
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="safe">
+                    No specific risk explanations to display.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- SECURITY RECOMMENDATION -->
+        <div class="analysis-note">
+
+            <h3>Security Recommendation</h3>
+
+            <p>{{ analysis.recommendation }}</p>
+
+        </div>
+
+
+        <!-- METHODOLOGY -->
+        <div class="analysis-note">
+
+            <h3>Analysis Methodology</h3>
+
+            <p>
+                CyberShield counts allowed and denied connections.
+                A source IP with three or more denied connections
+                is flagged for further investigation.
+            </p>
+
+            <p>
+                These findings are indicators for investigation,
+                not confirmation of malicious activity.
+            </p>
+
+        </div>
+
+    </section>
+{% endif %}
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    CYBERSHIELD © 2026 | Cyber Threat Detection & Investigation
+</footer>
+
+
+<!-- CHART SCRIPT -->
+<script>
+
+const chartCanvas = document.getElementById("networkChart");
+
+const allowedConnections = Number(chartCanvas.dataset.allowed);
+const deniedConnections = Number(chartCanvas.dataset.denied);
+
+new Chart(chartCanvas, {
+
+    type: "doughnut",
+
+    data: {
+
+        labels: [
+            "Allowed Connections",
+            "Denied Connections"
+        ],
+
+        datasets: [{
+
+            data: [
+                allowedConnections,
+                deniedConnections
+            ],
+
+            backgroundColor: [
+                "#22c55e",
+                "#ef4444"
+            ],
+
+            borderWidth: 0
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                position: "bottom",
+
+                labels: {
+                    color: "#e2e8f0"
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
