@@ -1,7 +1,7 @@
 
 import sqlite3
 
-DATABASE = "cybershield.db"
+DATABASE = "/tmp/cybershield.db"
 
 
 def create_table():
